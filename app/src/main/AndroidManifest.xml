@@ -4,6 +4,7 @@
     <application
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="My Art Academy"
+        android:icon="@drawable/app_icon"
         android:usesCleartextTraffic="false"
         android:allowBackup="true"
         android:supportsRtl="true">
