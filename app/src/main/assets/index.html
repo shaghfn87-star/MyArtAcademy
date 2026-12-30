@@ -1,64 +1,43 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#f5eee8"><title>My Art Academy</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f3efe5"><title>My Art Academy</title>
 <style>
-:root{--ink:#51463f;--rose:#c98f89;--paper:#fffdfb;--bg:#f5eee8;--sage:#9ba995}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{padding:18px 16px 12px;text-align:center}h1{font-size:25px;margin:3px}p{margin:6px 0;color:#88766c}
-main{padding:12px;max-width:720px;margin:auto}.panel{background:var(--paper);border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 16px #6a514414}
-h2{font-size:18px;margin:4px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button,.tool{border:0;border-radius:13px;padding:12px;background:#eee3dc;color:var(--ink);font-size:15px;font-weight:600}
-button.primary{background:var(--rose);color:white}.lesson{min-height:88px;text-align:right}.muted{font-size:12px;color:#95847a}
-#studio{display:none}#canvasWrap{background:white;border:1px solid #e5dcd5;border-radius:14px;overflow:hidden;touch-action:none}
-canvas{display:block;width:100%;height:55vh;touch-action:none}
-.tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tools button{padding:9px 11px}
-input[type=color]{width:42px;height:38px;border:0;background:none}input[type=range]{width:110px}
-#home{display:block}.progress{height:8px;border-radius:9px;background:#e8ded8;overflow:hidden}.progress span{display:block;background:var(--sage);height:100%;width:8%}
+:root{--ink:#30392f;--olive:#626b4f;--sage:#a5ad91;--cream:#f3efe5;--paper:#fffdf8;--beige:#d8cbb7;--rose:#b98280;--line:#e5dfd3;--muted:#7c8174}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,'Noto Naskh Arabic',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;max-width:760px;margin:auto} .iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--olive);font-size:19px}.head-actions{display:flex;gap:9px}.brandmark{font-size:12px;letter-spacing:1.3px;color:var(--olive);font-weight:700;direction:ltr}
+main{max-width:760px;margin:auto;padding:4px 16px 92px}.hero{background:linear-gradient(125deg,#e4e8dc,#f7f1e7 72%);border:1px solid #e0e3d7;border-radius:23px;padding:20px 19px 18px;position:relative;overflow:hidden;min-height:158px;box-shadow:0 5px 18px #47513b0b}.hero:after{content:'✿';position:absolute;left:18px;bottom:-28px;font-size:112px;color:#b9828030;transform:rotate(-17deg)}.hero-top{display:flex;align-items:center;gap:12px}.palette{width:55px;height:55px;border-radius:18px;background:#fffdf4;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 14px #626b4f18}.hero h1{font-size:27px;margin:0 0 4px;color:#394536}.en{font-size:12px;letter-spacing:1.2px;color:var(--olive);direction:ltr;text-align:right}.tagline{font-size:13px;color:#68715d;margin:14px 0 0}.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:10px}.card{width:100%;display:flex;align-items:center;gap:13px;text-align:right;border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:12px 13px;min-height:76px;box-shadow:0 3px 12px #3d47350a;color:var(--ink)}.card:active{transform:scale(.99)}.card-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;font-size:23px}.card-copy{flex:1}.card-copy strong{display:block;font-size:15px;margin-bottom:4px}.card-copy small{display:block;color:var(--muted);font-size:11px}.arrow{font-size:21px;color:#929987}.sage{background:#e7ebdf}.rose{background:#f1e4e1}.beige{background:#eee8dc}.olive{background:#e3e6da}
+.progressbox{margin-top:17px;background:#ebe8dd;border-radius:16px;padding:13px 14px}.progresshead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}.bar{height:6px;background:#d9d9cb;border-radius:8px;overflow:hidden}.bar span{display:block;width:8%;height:100%;background:var(--olive);border-radius:8px}#xp{font-size:11px;color:var(--muted);margin:8px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf8f2;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:3;backdrop-filter:blur(12px)}nav button{border:0;background:none;color:#858a7d;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:3px}nav button b{font-size:19px;font-weight:400}nav button.active{color:var(--olive);font-weight:bold}
+#studio{display:none;padding:10px;max-width:760px;margin:auto}#canvasWrap{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}canvas{display:block;width:100%;height:55vh;touch-action:none}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tools button,.tool{border:0;border-radius:12px;padding:9px 11px;background:#e8eadd;color:var(--ink);font-size:13px;font-weight:600}.tools button.primary{background:var(--olive);color:white}input[type=color]{width:35px;height:30px;border:0;background:none;vertical-align:middle}input[type=range]{width:90px;vertical-align:middle}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}.primary{background:var(--olive);color:white;border:0;border-radius:12px;padding:11px 14px}.secondary{background:#e9e8de;color:var(--ink);border:0;border-radius:12px;padding:11px 14px}.muted{font-size:12px;color:var(--muted)}#lessonModal{display:none;position:fixed;left:5%;right:5%;top:22%;z-index:5;box-shadow:0 8px 40px #0003;max-width:500px;margin:auto}
+@media(min-width:560px){.cards{grid-template-columns:1fr 1fr}.hero{padding:25px}.card{min-height:88px}}
 </style></head><body>
-<header><div style="font-size:30px">🎨</div><h1>My Art Academy</h1><p>خطوة صغيرة كل يوم… ورسمة أجمل كل مرة</p></header>
+<header><div class="head-actions"><button class="iconbtn" aria-label="القائمة" onclick="showInfo('القائمة','إعدادات الأكاديمية ستتوفر هنا.')">☰</button><button class="iconbtn" aria-label="بحث" onclick="showInfo('البحث','يمكنك البحث عن الدروس بعد إضافة محتواها.')">⌕</button></div><div class="brandmark">MY ART ACADEMY</div><div style="width:40px"></div></header>
 <main id="home">
-<div class="panel"><h2>رحلتك الفنية</h2><p>المستوى الأول · بداية الرحلة</p><div class="progress"><span id="progress"></span></div><p class="muted" id="xp">0 نقطة · ابدئي أول تدريب لتحصلي على نقاط</p></div>
-<div class="panel"><h2>اختاري مجال التدريب</h2><div class="grid">
-<button class="lesson" onclick="openStudio('رسم حر')">✏️<br>رسم حر<br><span class="muted">مساحة خاصة للتجربة</span></button>
-<button class="lesson" onclick="lesson('الشخصيات','ابدئي برسم الرأس ككرة، ثم خط المنتصف وخط العينين. أضيفي الفك والرقبة بخطوط خفيفة.')">👩🏻‍🎨<br>الشخصيات<br><span class="muted">الرأس والتناسب</span></button>
-<button class="lesson" onclick="lesson('الملابس والثنيات','ارسمي قطعة قماش معلّقة. حددي نقاط الشد أولاً، ثم أضيفي ثنيات طويلة وناعمة باتجاهها.')">👗<br>الملابس والثنيات<br><span class="muted">حركة القماش</span></button>
-<button class="lesson" onclick="lesson('الخلفيات','ابدئي بخط الأفق ونقطة تلاشي واحدة. اجعلي الخطوط المتجهة للعمق تلتقي عندها.')">🏡<br>الخلفيات والمنظور<br><span class="muted">المكان والعمق</span></button>
-<button class="lesson" onclick="lesson('التلوين','اختاري لوناً أساسياً، ثم درجة أغمق للظل وأفتح للضوء. ابدئي بمساحات كبيرة قبل التفاصيل.')">🖌️<br>التلوين والإضاءة<br><span class="muted">ألوان ناعمة</span></button>
-<button class="lesson" onclick="lesson('التحدي اليومي','تحدي اليوم: ارسمِي كوباً بسيطاً قرب نافذة. استخدمي ثلاثة ألوان فقط، وركزي على اتجاه الضوء.')">🌷<br>تحدي اليوم<br><span class="muted">مهمة قصيرة</span></button>
-</div></div>
-<div class="panel"><h2>نصيحة الأكاديمية</h2><p>لا تحاولي إتقان كل التفاصيل من البداية. ابدئي بالأشكال الكبيرة، ثم أضيفي التفاصيل بهدوء.</p></div>
-</main>
-<section id="studio" style="padding:10px;max-width:760px;margin:auto">
-<div class="panel"><button onclick="goHome()">← الرئيسية</button> <b id="studioTitle">مساحة الرسم</b>
-<div class="tools">
-<label class="tool">اللون <input id="color" type="color" value="#51463f"></label>
-<label class="tool">الحجم <input id="size" type="range" min="1" max="28" value="4"></label>
-<button onclick="setEraser(false)">قلم</button><button onclick="setEraser(true)">ممحاة</button>
-<button onclick="undo()">تراجع</button><button onclick="clearCanvas()">مسح</button>
-<button class="primary" onclick="save()">حفظ PNG</button>
-</div><div id="canvasWrap"><canvas id="draw"></canvas></div>
-<p class="muted">استخدمي قلم S Pen للرسم. الحفظ يتم محلياً على الجهاز.</p></div>
+<section class="hero"><div class="hero-top"><div class="palette">🎨</div><div><h1>تعليم الرسم</h1><div class="en">DRAWING ACADEMY</div></div></div><p class="tagline">تعلم • أبدع • استمتع</p></section>
+<div class="section-title"><h2>اكتشفي الأكاديمية</h2><span>مساحتك للتعلّم والإبداع</span></div>
+<section class="cards">
+<button class="card" onclick="openSection('أكاديمية الرسم','تعلمي أساسيات الرسم، التناسب، الوجوه، الشخصيات، الملابس والخلفيات.')"><span class="card-icon sage">✏️</span><span class="card-copy"><strong>أكاديمية الرسم</strong><small>أساسيات الرسم وتطوير المهارات</small></span><span class="arrow">‹</span></button>
+<button class="card" onclick="openSection('أكاديمية التلوين','تعلمي نظرية الألوان، المزج، الظل والإضاءة والتلوين الرقمي.')"><span class="card-icon rose">◒</span><span class="card-copy"><strong>أكاديمية التلوين</strong><small>الألوان والظلال والإضاءة</small></span><span class="arrow">‹</span></button>
+<button class="card" onclick="openSection('أكاديمية التحريك','ابدئي بمبادئ الحركة والإطارات وصناعة مشاهد قصيرة.')"><span class="card-icon beige">▣</span><span class="card-copy"><strong>أكاديمية التحريك</strong><small>تعلم الحركة إطاراً بعد إطار</small></span><span class="arrow">‹</span></button>
+<button class="card" onclick="openStudio('استوديو الرسم')"><span class="card-icon olive">🖌️</span><span class="card-copy"><strong>استوديو الرسم</strong><small>مساحة عملية للرسم بقلم S Pen</small></span><span class="arrow">‹</span></button>
+<button class="card" onclick="openSection('التحديات اليومية','تدريبات قصيرة ومتنوعة لتطبيق ما تعلمتِه.')"><span class="card-icon rose">✧</span><span class="card-copy"><strong>التحديات اليومية</strong><small>مهمة فنية جديدة كل يوم</small></span><span class="arrow">‹</span></button>
+<button class="card" onclick="openSection('معرض أعمالي','مكان لعرض رسوماتك ومتابعة تطورك الفني.')"><span class="card-icon sage">▤</span><span class="card-copy"><strong>معرض أعمالي</strong><small>احتفظي برسوماتك وإنجازاتك</small></span><span class="arrow">‹</span></button>
 </section>
-<div id="lessonModal" class="panel" style="display:none;position:fixed;left:5%;right:5%;top:25%;z-index:4;box-shadow:0 8px 40px #0003">
-<h2 id="lessonTitle"></h2><p id="lessonText"></p><button class="primary" onclick="completeLesson()">أنهيت التدريب +10 نقاط</button> <button onclick="closeLesson()">إغلاق</button>
-</div>
+<section class="progressbox"><div class="progresshead"><strong>رحلتك الفنية</strong><span>المستوى الأول</span></div><div class="bar"><span id="progress"></span></div><p id="xp">0 نقطة · ابدئي أول تدريب لتسجيل تقدمك</p></section>
+</main>
+<section id="studio"><div class="panel"><button class="secondary" onclick="goHome()">← الرئيسية</button> <b id="studioTitle">استوديو الرسم</b><div class="tools"><label class="tool">اللون <input id="color" type="color" value="#626b4f"></label><label class="tool">الحجم <input id="size" type="range" min="1" max="28" value="4"></label><button onclick="setEraser(false)">قلم</button><button onclick="setEraser(true)">ممحاة</button><button onclick="undo()">تراجع</button><button onclick="clearCanvas()">مسح</button><button class="primary" onclick="save()">حفظ PNG</button></div><div id="canvasWrap"><canvas id="draw"></canvas></div><p class="muted">استخدمي قلم S Pen للرسم. الحفظ يتم محلياً على الجهاز.</p></div></section>
+<div id="lessonModal" class="panel"><h2 id="lessonTitle"></h2><p id="lessonText"></p><button class="primary" onclick="completeLesson()">تم · +10 نقاط</button> <button class="secondary" onclick="closeLesson()">إغلاق</button></div>
+<nav><button class="active" onclick="navHome(this)"><b>⌂</b>الرئيسية</button><button onclick="showInfo('المفضلة','الدروس التي تضيفينها للمفضلة ستظهر هنا.')"><b>♡</b>المفضلة</button><button onclick="showInfo('الدورات','ستظهر هنا الدورات التعليمية المنظمة حسب المستوى.')"><b>▤</b>الدورات</button><button onclick="showInfo('حسابي','ملفك الشخصي ومستواك وإنجازاتك.')"><b>◯</b>حسابي</button></nav>
 <script>
 let points=0,undoStack=[],drawing=false,last=null,eraser=false,ctx,canvas;
-function lesson(t,txt){document.getElementById('lessonTitle').textContent=t;document.getElementById('lessonText').textContent=txt;document.getElementById('lessonModal').style.display='block'}
-function closeLesson(){document.getElementById('lessonModal').style.display='none'}
-function completeLesson(){points+=10;document.getElementById('xp').textContent=points+' نقطة · أحسنتِ!';document.getElementById('progress').style.width=Math.min(100,8+points/2)+'%';closeLesson()}
-function openStudio(t){document.getElementById('home').style.display='none';document.getElementById('studio').style.display='block';document.getElementById('studioTitle').textContent=t;initCanvas()}
-function goHome(){document.getElementById('studio').style.display='none';document.getElementById('home').style.display='block';closeLesson()}
+function showInfo(t,txt){lesson(t,txt,false)}function openSection(t,txt){lesson(t,txt,true)}function lesson(t,txt,award=true){document.getElementById('lessonTitle').textContent=t;document.getElementById('lessonText').textContent=txt;let b=document.querySelector('#lessonModal .primary');b.style.display=award?'inline-block':'none';document.getElementById('lessonModal').style.display='block'}
+function closeLesson(){document.getElementById('lessonModal').style.display='none'}function completeLesson(){points+=10;document.getElementById('xp').textContent=points+' نقطة · أحسنتِ!';document.getElementById('progress').style.width=Math.min(100,8+points/2)+'%';closeLesson()}
+function openStudio(t){document.getElementById('home').style.display='none';document.getElementById('studio').style.display='block';document.getElementById('studioTitle').textContent=t;initCanvas()}function goHome(){document.getElementById('studio').style.display='none';document.getElementById('home').style.display='block';closeLesson()}
+function navHome(el){goHome();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
 function initCanvas(){canvas=document.getElementById('draw');let r=canvas.getBoundingClientRect();if(canvas.width!==Math.round(r.width*devicePixelRatio)){canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);ctx=canvas.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);undoStack=[]}else ctx=canvas.getContext('2d')}
-function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5}}
-function snapshot(){undoStack.push(canvas.toDataURL());if(undoStack.length>25)undoStack.shift()}
-function start(e){e.preventDefault();snapshot();drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId)}
-function move(e){if(!drawing)return;e.preventDefault();let p=pos(e),c=document.getElementById('color').value;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=eraser?'#ffffff':c;ctx.lineWidth=eraser?25:Number(document.getElementById('size').value)*(0.45+p.p*1.1);ctx.stroke();last=p}
-function end(){drawing=false;last=null}
-function setEraser(v){eraser=v}
-function undo(){if(!undoStack.length)return;let u=new Image();u.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(u,0,0,canvas.width,canvas.height)};u.src=undoStack.pop()}
-function clearCanvas(){snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}
-function save(){let name='رسمتي_'+new Date().toLocaleDateString('en-CA');AndroidBridge.saveImage(canvas.toDataURL('image/png'),name)}
-window.addEventListener('resize',()=>{if(document.getElementById('studio').style.display==='block'){/* keep current canvas dimensions */}});
+function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5}}function snapshot(){undoStack.push(canvas.toDataURL());if(undoStack.length>25)undoStack.shift()}function start(e){e.preventDefault();snapshot();drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId)}function move(e){if(!drawing)return;e.preventDefault();let p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=eraser?'#ffffff':document.getElementById('color').value;ctx.lineWidth=eraser?25:Number(document.getElementById('size').value)*(0.45+p.p*1.1);ctx.stroke();last=p}function end(){drawing=false;last=null}function setEraser(v){eraser=v}function undo(){if(!undoStack.length)return;let u=new Image();u.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(u,0,0,canvas.width,canvas.height)};u.src=undoStack.pop()}function clearCanvas(){snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}function save(){AndroidBridge.saveImage(canvas.toDataURL('image/png'),'رسمتي_'+new Date().toLocaleDateString('en-CA'))}
 document.getElementById('draw').addEventListener('pointerdown',start);document.getElementById('draw').addEventListener('pointermove',move);document.getElementById('draw').addEventListener('pointerup',end);document.getElementById('draw').addEventListener('pointercancel',end);
 </script></body></html>
